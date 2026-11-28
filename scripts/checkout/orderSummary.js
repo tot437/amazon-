@@ -1,35 +1,23 @@
 import { cart, addToCart, removeFromCart, updateDeliveryOption } from '../../data/cart.js';
-import { products } from '../../data/products.js';
+import { getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/mony.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOption } from '../../data/deliveryOption.js';
+import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOption.js';
 
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
+
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    let matchingProduct;
-
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matchingProduct = product;
-      }
-    });
+    const matchingProduct = getProduct(productId);
 
     if (!matchingProduct) {
       return;
     }
 
-    let matchingOption;
-    deliveryOption.forEach((option) => {
-      if (option.id === cartItem.deliveryOptionId) {
-        matchingOption = option;
-      }
-    });
-
-    const deliveryDays = matchingOption ? matchingOption.deliveryDays :
-      dayjs(0, 'day');
+    const matchingOption = getDeliveryOption(cartItem.deliveryOptionId);
+    const deliveryDays = matchingOption ? matchingOption.deliveryDays : deliveryOptions[0].deliveryDays;
     const deliveryDate = dayjs().add(deliveryDays, 'days');
     const dayString = deliveryDate.format('dddd, MMMM D');
 
@@ -74,13 +62,14 @@ export function renderOrderSummary() {
       </div>
     `;
   });
+
   function deliveryOptionHTML(matchingProduct, cartItem) {
     let html = '';
 
-    deliveryOption.forEach((option) => {
+    deliveryOptions.forEach((option) => {
       const today = dayjs();
       const deliveryDate = today.add(
-        option.deliveryDays, // تأكد إذا كانت في ملفك deliveryDays أو deliveryDate
+        option.deliveryDays,
         'days'
       );
       const dayString = deliveryDate.format('dddd, MMMM D');
@@ -114,43 +103,13 @@ export function renderOrderSummary() {
 
   document.querySelector('.js-order-summary')
     .innerHTML = cartSummaryHTML;
+
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
     element.addEventListener('click', () => {
       const { productId, deliveryOptionId } = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
-    });
-  });
-  document.querySelectorAll('.js-delivery-option').forEach((element) => {
-    element.addEventListener('click', () => {
-      const productId = element.dataset.productId;
-      const deliveryOptionId = element.dataset.deliveryOptionId;
-
-      const cartItem = cart.find((item) => item.productId === productId);
-      if (cartItem) {
-        cartItem.deliveryOptionId = deliveryOptionId;
-      }
-
-      let matchingOption;
-      deliveryOption.forEach((option) => {
-        if (option.id === deliveryOptionId) {
-          matchingOption = option;
-        }
-      });
-
-      const deliveryDays = matchingOption ? matchingOption.deliveryDays : deliveryOption[0].deliveryDays;
-      const deliveryDate = dayjs().add(deliveryDays, 'days');
-      const dayString = deliveryDate.format('dddd, MMMM D');
-
-      const deliveryDateLabel = document.querySelector(`.js-delivery-date-${productId}`);
-      if (deliveryDateLabel) {
-        deliveryDateLabel.textContent = `Delivery date: ${dayString}`;
-      }
-
-      const radioInput = element.querySelector('.delivery-option-input');
-      if (radioInput) {
-        radioInput.checked = true;
-      }
+      renderPaymentSummary();
     });
   });
 
@@ -158,13 +117,8 @@ export function renderOrderSummary() {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
       addToCart(productId);
-
-      const updatedCartItem = cart.find((item) => item.productId === productId);
-      const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
-
-      if (updatedCartItem && quantityLabel) {
-        quantityLabel.textContent = updatedCartItem.quantity;
-      }
+      renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 
@@ -177,6 +131,7 @@ export function renderOrderSummary() {
       if (container) {
         container.remove();
       }
+      renderPaymentSummary();
     });
   });
 };

@@ -34,6 +34,7 @@ export function addToCart(productId) {
   }
   saveToStorage();
 };
+
 export function removeFromCart(productId) {
   const newCart = [];
   cart.forEach((cartItem) => {
@@ -44,6 +45,7 @@ export function removeFromCart(productId) {
   cart = newCart;
   saveToStorage();
 };
+
 export function updateDeliveryOption(productId, deliveryOptionId) {
   let matchingItem;
   cart.forEach((cartItem) => {
@@ -51,6 +53,8 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
       matchingItem = cartItem;
     };
   });
-  matchingItem.deliveryOptionId = deliveryOptionId;
-  saveToStorage();
+  if (matchingItem) {
+    matchingItem.deliveryOptionId = deliveryOptionId;
+    saveToStorage();
+  }
 }
