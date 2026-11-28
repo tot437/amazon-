@@ -1,4 +1,4 @@
-import { cart, addToCart, removeFromCart } from '../data/cart.js';
+import { cart, addToCart, removeFromCart, updateDeliveryOption } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/mony.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
@@ -114,7 +114,12 @@ function deliveryOptionHTML(matchingProduct, cartItem) {
 
 document.querySelector('.js-order-summary')
   .innerHTML = cartSummaryHTML;
-
+document.querySelectorAll('.js-delivery-option').forEach((element) => {
+  element.addEventListener('click', () => {
+    const { productId, deliveryOptionId } = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
+  });
+});
 document.querySelectorAll('.js-delivery-option').forEach((element) => {
   element.addEventListener('click', () => {
     const productId = element.dataset.productId;
