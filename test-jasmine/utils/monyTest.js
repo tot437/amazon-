@@ -1,4 +1,4 @@
-import formatCurrencey from '../scripts/utils/mony.js';
+import formatCurrencey from '../../scripts/utils/mony.js';
 describe('test suite: formatCurrence.', () => {
   it('convert cents into dollars.', () => {
     expect(formatCurrencey(2095)).toEqual('20.95');
