@@ -1,8 +1,9 @@
 export function Cart(localStorageKey) {
   const cart = {
     cartItems: undefined,
+    localStorageKey: localStorageKey,
     loadFromStorage: function () {
-      this.cartItems = JSON.parse(localStorage.getItem(localStorageKey));
+      this.cartItems = JSON.parse(this.localStorage.getItem(this.localStorageKey));
 
       if (!this.cartItems) {
         this.cartItems = [{
@@ -33,7 +34,7 @@ export function Cart(localStorageKey) {
     },
 
     saveToStorage: function () {
-      localStorage.setItem(localStorageKey, JSON.stringify(this.cartItems));
+      localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
     },
 
     addToCart: function (productId) {
