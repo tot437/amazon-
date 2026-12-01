@@ -18,6 +18,21 @@ export function loadFromStorage() {
   }
 }
 
+export function incrementQuantity(productId) {
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  if (matchingItem) {
+    matchingItem.quantity += 1;
+    saveToStorage();
+  }
+}
+
 export function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 };

@@ -1,9 +1,8 @@
-import { cart, removeFromCart, updateDeliveryOption } from '../../data/cart.js';
-import { products, getProduct } from '../../data/products.js';
-import { formatCurrency } from '../utils/money.js';
-import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+import { cart, removeFromCart, updateDeliveryOption, incrementQuantity } from '../../data/cart.js';
+import { getProduct } from '../../data/products.js';
+import { formatCurrency } from '../utils/mony.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
+import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOption.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary() {
@@ -51,7 +50,8 @@ export function renderOrderSummary() {
               <span>
                 Quantity: <span class="quantity-label">${cartItem.quantity}</span>
               </span>
-              <span class="update-quantity-link link-primary">
+              <span class="update-quantity-link link-primary js-update-link"
+                data-product-id="${matchingProduct.id}">
                 Update
               </span>
               <span class="delete-quantity-link link-primary js-delete-link
@@ -109,7 +109,7 @@ export function renderOrderSummary() {
             </div>
           </div>
         </div>
-      `
+      `;
     });
 
     return html;
@@ -117,6 +117,16 @@ export function renderOrderSummary() {
 
   document.querySelector('.js-order-summary')
     .innerHTML = cartSummaryHTML;
+
+  document.querySelectorAll('.js-update-link')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        const productId = link.dataset.productId;
+        incrementQuantity(productId);
+        renderOrderSummary();
+        renderPaymentSummary();
+      });
+    });
 
   document.querySelectorAll('.js-delete-link')
     .forEach((link) => {
