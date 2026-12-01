@@ -1,4 +1,4 @@
-import formatCurrencey from '../scripts/utils/mony.js';
+import formatCurrencey from '../../scripts/utils/mony.js';
 console.log('test suite: formatCurrence.')
 console.log('convert cents into dollars.');
 if (formatCurrencey(2095) === '20.95') {
