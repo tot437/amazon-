@@ -47,11 +47,9 @@ describe('test suite: renderOrderSummary', () => {
     expect(
       document.querySelector(`.js-product-quantity-${productId2}`).innerText
     ).toContain('Quantity: 1');
-    document.querySelector('.js-test-container').innerHTML = '';
   });
 
   it('removes a product', () => {
-    spyOn(localStorage, 'setItem');
     document.querySelector(`.js-delete-link-${productId1}`).click();
 
     expect(
@@ -65,6 +63,5 @@ describe('test suite: renderOrderSummary', () => {
     ).not.toEqual(null);
     expect(cart.length).toEqual(1);
     expect(cart[0].productId).toEqual(productId2);
-    document.querySelector('.js-test-container').innerHTML = '';
   });
 });
