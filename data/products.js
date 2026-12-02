@@ -84,9 +84,11 @@ export function loadProductsFetch() {
         }
         return new Product(productDetails);
       });
+    }).catch((error) => {
+      console.error('Unexpected Error please try again later');
     });
   return promise;
-};
+}
 /*
 loadProductsFetch().then(() => {
   
@@ -103,10 +105,14 @@ export function loadProducts(fun) {
     if (fun) {
       fun();
     }
+    xhr.addEventListener('error', (error) => {
+      console.error('Unexepected Error please try again later');
+    });
   });
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
+
 /*
 const date = new Date();
 date.tocaleTimeString();

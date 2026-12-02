@@ -5,16 +5,20 @@ import { loadCart } from '../../data/cart.js';
 //import '../../data/cart-class.js';
 //import '../../data/backend-practice.js';
 
-export async function loadPage() { };
-loadPage().then(async () => {
-  await loadProductsFetch().then(async () => {
-    await loadCart(() => {
-      renderOrderSummary();
-      renderPaymentSummary();
+export async function loadPage() {
+  try {
+    await loadProductsFetch();
+    await new Promise((resolve, reject) => {
+      //reject('Error loading cart');
+      loadCart(resolve);
     });
-  });
-});
-
+    renderOrderSummary();
+    renderPaymentSummary();
+  } catch (error) {
+    console.error(error);
+  }
+}
+loadPage();
 /*
 Promise.all([
   loadProductsFetch(),
@@ -40,6 +44,7 @@ then(() => {
   renderPaymentSummary();
 });
 */
+
 
 
 /*
