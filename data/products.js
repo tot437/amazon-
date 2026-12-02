@@ -1,4 +1,5 @@
 import { formatCurrency } from '../scripts/utils/mony.js';
+
 export function getProduct(productId) {
   let matchingProduct;
 
@@ -17,6 +18,7 @@ class Product {
   name;
   rating;
   priceCents;
+
   constructor(productDetails) {
     this.id = productDetails.id;
     this.image = productDetails.image;
@@ -24,12 +26,15 @@ class Product {
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
   }
+
   getStarsURL() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
+
   getPrice() {
     return `$${formatCurrency(this.priceCents)}`;
   }
+
   extraInfoHTML() {
     return '';
   }
@@ -37,10 +42,12 @@ class Product {
 
 class Clothing extends Product {
   sizeChartLink;
+
   constructor(productDetails) {
     super(productDetails);
     this.sizeChartLink = productDetails.sizeChartLink;
   }
+
   extraInfoHTML() {
     //super.extraInfoHTML();
     return `<a href="${this.sizeChartLink}" target="_blank">Size Chart</a>`;
@@ -64,10 +71,31 @@ const tshirt = new Clothing({
   type: "clothing",
   sizeChartLink: "images/clothing-size-chart.png"
 });
+
+export let products = [];
+
+export function loadProducts(fun) {
+  const xhr = new XMLHttpRequest();
+  xhr.addEventListener('load', () => {
+    products = JSON.parse(xhr.response).map((productDetails) => {
+      if (productDetails.type === "clothing") {
+        return new Clothing(productDetails);
+      }
+      return new Product(productDetails);
+    });
+    if (fun) {
+      fun();
+    }
+  });
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  xhr.send();
+}
 /*
 const date = new Date();
 date.tocaleTimeString();
 */
+
+/*
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -733,3 +761,5 @@ export const products = [
   }
   return new Product(productDetails);
 });
+*/
+
