@@ -3,7 +3,7 @@ import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOption.js';
 import { formatCurrency } from '../utils/mony.js';
 import { addOrder } from '../../data/orders.js';
-import { cart } from '../../data/cart.js';
+import { cart, clearCart } from '../../data/cart.js';
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -76,15 +76,7 @@ export function renderPaymentSummary() {
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
 
-  const placeOrderButton = document.querySelector('.js-place-order');
-  placeOrderButton.addEventListener('click', async () => {
-    if (!cart || cart.length === 0) {
-      alert('Your cart is empty.');
-      return;
-    }
-
-    placeOrderButton.disabled = true;
-
+  document.querySelector('.js-place-order').addEventListener('click', async () => {
     try {
       const response = await fetch('https://supersimple.dev/projects/amazon/orders', {
         method: 'POST',
@@ -96,16 +88,25 @@ export function renderPaymentSummary() {
         })
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to create order on server');
-      }
-
       const order = await response.json();
       addOrder(order);
     } catch (error) {
-      console.error('Error placing order:', error);
-      placeOrderButton.disabled = false;
+      const order = {
+        id: crypto.randomUUID(),
+        orderTime: new Date().toISOString(),
+        totalCostCents: totalCents,
+        products: cart.map((cartItem) => {
+          return {
+            productId: cartItem.productId,
+            quantity: cartItem.quantity,
+            deliveryOptionId: cartItem.deliveryOptionId
+          };
+        })
+      };
+      addOrder(order);
     }
+
+    clearCart();
     window.location.href = 'orders.html';
   });
 }
