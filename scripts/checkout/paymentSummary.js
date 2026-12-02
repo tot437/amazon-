@@ -1,7 +1,9 @@
-import { cart } from '../../data/cart.js';
+
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOption.js';
 import { formatCurrency } from '../utils/mony.js';
+import { addOrder } from '../../data/orders.js';
+import { cart } from '../../data/cart.js';
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -65,11 +67,45 @@ export function renderPaymentSummary() {
       </div>
     </div>
 
-    <button class="place-order-button button-primary">
+    <button class="place-order-button button-primary
+     js-place-order" type="submit">
       Place your order
     </button>
   `;
 
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
+
+  const placeOrderButton = document.querySelector('.js-place-order');
+  placeOrderButton.addEventListener('click', async () => {
+    if (!cart || cart.length === 0) {
+      alert('Your cart is empty.');
+      return;
+    }
+
+    placeOrderButton.disabled = true;
+
+    try {
+      const response = await fetch('https://supersimple.dev/projects/amazon/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cart: cart
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create order on server');
+      }
+
+      const order = await response.json();
+      addOrder(order);
+    } catch (error) {
+      console.error('Error placing order:', error);
+      placeOrderButton.disabled = false;
+    }
+    window.location.href = 'orders.html';
+  });
 }

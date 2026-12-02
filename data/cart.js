@@ -79,6 +79,10 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     saveToStorage();
   }
 }
+export function clearCart() {
+  cart.length = 0;
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
 
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
