@@ -50,37 +50,39 @@ function orderProductsHTML(order) {
       : getDeliveryDateText(order.orderTime, orderItem.deliveryOptionId);
 
     productsHTML += `
-      <div class="order-details-grid js-order-details-grid">
-        <div class="product-image-container">
-          <img src="${matchingProduct.image}" alt="${matchingProduct.name}">
-        </div>
+      <div class="product-image-container">
+        <img src="${matchingProduct.image}" alt="${matchingProduct.name}">
+      </div>
 
-        <div class="product-details">
-          <div class="product-name">
-            ${matchingProduct.name}
-          </div>
-          <div class="product-delivery-date">
-            Arriving on: ${deliveryDateText}
-          </div>
-          <div class="product-quantity">
-            Quantity: ${orderItem.quantity}
-          </div>
-          <button class="buy-again-button button-primary">
-            <img class="buy-again-icon" src="images/icons/buy-again.png" alt="">
-            <span class="buy-again-message">Buy it again</span>
-          </button>
+      <div class="product-details">
+        <div class="product-name">
+          ${matchingProduct.name}
         </div>
+        <div class="product-delivery-date">
+          Arriving on: ${deliveryDateText}
+        </div>
+        <div class="product-quantity">
+          Quantity: ${orderItem.quantity}
+        </div>
+        <button class="buy-again-button button-primary">
+          <img class="buy-again-icon" src="images/icons/buy-again.png" alt="">
+          <span class="buy-again-message">Buy it again</span>
+        </button>
+      </div>
 
-        <div class="product-actions">
-          <a class="track-package-button button-secondary" href="tracking.html">
-            Track package
-          </a>
-        </div>
+      <div class="product-actions">
+        <a class="track-package-button button-secondary" href="tracking.html">
+          Track package
+        </a>
       </div>
     `;
   });
 
-  return productsHTML;
+  return `
+    <div class="order-details-grid js-order-details-grid">
+      ${productsHTML}
+    </div>
+  `;
 }
 
 export function renderOrdersPage() {

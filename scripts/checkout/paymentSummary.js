@@ -1,9 +1,8 @@
-
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOption.js';
 import { formatCurrency } from '../utils/mony.js';
 import { addOrder } from '../../data/orders.js';
-import { cart, clearCart } from '../../data/cart.js';
+import { cart } from '../../data/cart.js';
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -106,7 +105,6 @@ export function renderPaymentSummary() {
       addOrder(order);
     }
 
-    clearCart();
     window.location.href = 'orders.html';
   });
 }
