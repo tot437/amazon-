@@ -45,14 +45,14 @@
 
       <a class="cart-link header-link" href="checkout.html">
         <img class="cart-icon" src="images/icons/cart-icon.png" alt="Cart">
-        <div class="cart-quantity">3</div>
+        <div class="cart-quantity js-cart-quantity">3</div>
         <div class="cart-text">Cart</div>
       </a>
     </div>
   </div>
 
   <div class="main">
-    <div class="order-tracking">
+    <div class="order-tracking js-order-tracking">
       <a class="back-to-orders-link link-primary" href="orders.html">
         View all orders
       </a>
@@ -89,10 +89,8 @@
       </div>
     </div>
   </div>
-  <script>
-    const url = new URL(window.location.href);
-    url.searchParams.set('orderId', 'shipped');
-  </script>
+
+  <script type="module" src="scripts/tracking.js"></script>
 </body>
 
 </html>
