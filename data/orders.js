@@ -71,7 +71,7 @@ function orderProductsHTML(order) {
       </div>
 
       <div class="product-actions">
-        <a class="track-package-button button-secondary" href="tracking.html">
+        <a class="track-package-button button-secondary" href="tracking.html?orderId=${order.id}&productId=${productId}">
           Track package
         </a>
       </div>
